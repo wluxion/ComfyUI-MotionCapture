@@ -25,11 +25,10 @@ class LoadFBXCharacter(io.ComfyNode):
             category="MotionCapture",
             inputs=[
                 io.Combo.Input("source_folder", options=["input", "output"], default="input"),
-                io.Combo.Input("fbx_file", options=[], remote={
-                    "route": "/motioncapture/fbx_files",
-                    "query": "source_folder",
-                    "refresh_button": True,
-                }),
+                io.Combo.Input("fbx_file", options=[], remote=io.RemoteOptions(
+                    route="/motioncapture/fbx_files",
+                    refresh_button=True,
+                )),
             ],
             outputs=[
                 io.String.Output(display_name="fbx_path"),
